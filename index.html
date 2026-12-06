@@ -1,1 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas de Primavera</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://font.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <!-- Lienzo interactivo de flores neon-->
+    <canvas id="garden-canvas"></canvas>
 
+    <!-- Boton flotante para volver a mostrar la tarjeta -->
+     <button id="show-card-btn" class="neon-btn hidden" title="Mostar dedicatoria">
+        💌 Ver Dedicatoria
+     </button>
+
+     <!-- Tarjeta principal con dedicatoria editable -->
+      <main id="dedication-card" class="glass-card">
+            <div class="card-header">
+               <span class="badge">✨ Primavera Neón ✨</span>
+               <button id="hide-card-btn" class="icon-btn" title="Ocultar tarjeta para ver el jardin">👁️</button> 
+            </div>
+
+            <h1 id="card-title" class="neon-title" contenteditable="true" spellcheck="false">
+                Para ti, en esta Primavera 🌻
+            </h1>
+
+            <p id="card-message" class="neon-message" contenteditable="true" spellcheck="false">
+                Dicen que regalar flores amarillas es desear alegría, luz y momentos inolvidables. Que cada día florezca tan brillante como tú. ✨
+            </p>
+
+            <div class="card-footer">
+               <span id="card-signature" class="neon-signature" contenteditable="true" spellcheck="false">
+                    Con mucho cariño 💛
+               </span>
+               <span class="edit-hint">Haz clic en el texto para editarlo</span>
+            </div>
+
+            <!-- Barra de controles interactivos -->
+             <div class="controls-bar">
+                <button id="bloom-burst-btn" class="neon-btn primary">
+                    🌸 Hacer Florecer
+                </button>
+                <button id="petal-rain-btn" class="neon-btn active">
+                    ✨ Lluvia de Pétalos
+                </button>
+                <button id="glow-intesity-btn" class="neon-btn">
+                    💡 Brillo: Alto
+                </button>
+                <button id="clear-garden-btn" class="neon-btn danger" title="Limpiar jardin">
+                    🗑️
+                </button>
+             </div>
+      </main>
+
+      <div class="interaction-tip">
+        Toca cualquier lugar del cielo para plantar una flor amarilla ✨
+      </div>
+
+      <script src="script.js"></script>
+</body>
+</html>
