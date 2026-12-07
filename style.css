@@ -18,13 +18,17 @@
 body {
     background: radial-gradient(circle at 50% 85%, var(--bg-radial) 0%, var(--bg-dark) 75%);
     color: #fff;
-    font-family: 'Orbitron', sans-serif;
+    font-family: 'Outfit', sans-serif;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 12px;
 }
 
 #garden-canvas {
@@ -34,9 +38,61 @@ body {
     height: 100%;
     z-index: 1;
     cursor: crosshair;
+    touch-action: none;
 }
 
-/* Tarjeta trannslucida estilo Cyberpunk / Neon */
+/* --- ADAPTACION PARA CELULARES --- */
+@media (max-width: 600px) {
+    .glass-card {
+        width: 94%;
+        padding: 1.35rem 1.2rem;
+        border-radius: 20px;
+        max-height: 82dvh;
+        overflow-y: auto;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        letter-spacing: 1.3px;
+    }
+
+    .icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .neon-title {
+        font-size: 1.45rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .neon-message {
+        font-size: 0.94rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+
+    .card-footer {
+        margin-bottom: 1.1rem;
+    }
+
+    .neon-signature {
+        font-size: 0.95rem;
+    }
+
+    /* Botones en cuadricula de 2x2 para tocar facil con el pulgar */
+    .controls-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .neon-btn {
+        
+    }
+}
+
+/* Tarjeta translúcida estilo Cyberpunk / Neón */
 .glass-card {
     position: relative;
     z-index: 10;
@@ -48,8 +104,10 @@ body {
     -webkit-backdrop-filter: blur(14px);
     border: 1.5px solid var(--glass-border);
     box-shadow: 
-    0 0 25px rgba(255, 230, 0, 0.15),
-    inset 0 0 20px rgba(255, 230, 0, 0.06)
+        0 0 25px rgba(255, 230, 0, 0.15),
+        inset 0 0 20px rgba(255, 230, 0, 0.06);
+    text-align: center;
+    transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
 .glass-card.hidden {
@@ -75,7 +133,7 @@ body {
 }
 
 .icon-btn {
-    background: rgba(255, 255, 255, 0.01);
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.15);
     color: #fff;
     border-radius: 50%;
@@ -101,8 +159,8 @@ body {
 
 [contenteditable="true"]:hover,
 [contenteditable="true"]:focus {
-    background: rgba(255, 230, 0, 0.8);
-    box-shadow: 0 0 1px rgba(255, 230, 0, 0.4);
+    background: rgba(255, 230, 0, 0.08);
+    box-shadow: 0 0 0 1px rgba(255, 230, 0, 0.4);
 }
 
 .neon-title {
@@ -112,7 +170,7 @@ body {
     text-shadow: 
         0 0 8px var(--neon-yellow),
         0 0 20px var(--neon-gold),
-        0 0 30px rgba(255, 170, 0, 0.7);
+        0 0 38px rgba(255, 170, 0, 0.7);
     margin-bottom: 1rem;
     line-height: 1.25;
 }
@@ -145,7 +203,7 @@ body {
     color: rgba(255, 255, 255, 0.45);
 }
 
-/* Botones Neon */
+/* Botones Neón */
 .controls-bar {
     display: flex;
     flex-wrap: wrap;
