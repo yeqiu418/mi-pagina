@@ -3,65 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flores Amarillas de Primavera</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Magian de Navidad</title>
+    <!-- Fuente de Google Fonts -->
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="stylesheet" href="https://fonts.gstatic.com">
+     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     
-    <!-- Lienzo interactivo de flores neon-->
-    <canvas id="garden-canvas"></canvas>
+    <!-- Lienzo de Nieve Animada -->
+     <canvas id="snow-canvas"></canvas>
 
-    <!-- Boton flotante para volver a mostrar la tarjeta -->
-     <button id="show-card-btn" class="neon-btn hidden" title="Mostar dedicatoria">
-        💌 Ver Dedicatoria
-     </button>
+     <!-- Barra de Navegacion Superior -->
+      <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎄</span>
+            <span class="logo-text">Navidad Magica</span>
+        </div>
 
-     <!-- Tarjeta principal con dedicatoria editable -->
-      <main id="dedication-card" class="glass-card">
-            <div class="card-header">
-               <span class="badge">✨ Primavera Neón ✨</span>
-               <button id="hide-card-btn" class="icon-btn" title="Ocultar tarjeta para ver el jardin">👁️</button> 
+        <div class="nav-controls">
+            <button id="snow-toggle" class="btn-chip" title="Cambiar intensidad de nieve">
+              ❄️ Nieve: <span id="snow-level">Media</span>  
+            </button>
+            <button id="music-toggle" class="btn-chip btn-music" title="Reproductor melodia navideña">
+                🎵 <span id="music-status">Música: Off</span>
+            </button>
+        </div>
+      </header>
+
+      <main class="container">
+        <!-- Seccion Hero & Cuenta Regresiva -->
+         <section class="hero glass-card">
+            <p class="badge">✨ Temporada Festiva ✨</p>
+            <h1 class="main-title">¡Feliz Navidad!</h1>
+            <p class="subtitle">Decora tu propio árbol, escucha villancicos sintetizados y guarda tus deseos navideños.</p>
+
+            <div class="countdown" id="coundown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <small>Dias</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <small>Horas</small>
+                </div>
+                <div class="time-box">
+                    <span id="minute">00</span>
+                    <small>Min</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <small>Seg</small>
+                </div>
             </div>
+         </section>
 
-            <h1 id="card-title" class="neon-title" contenteditable="true" spellcheck="false">
-                Para ti, en esta Primavera 🌻
-            </h1>
+         <!-- Grid Principal: Arbol Interactivo y Panel -->
+          <section class="workspace-grid">
 
-            <p id="card-message" class="neon-message" contenteditable="true" spellcheck="false">
-                Dicen que regalar flores amarillas es desear alegría, luz y momentos inolvidables. Que cada día florezca tan brillante como tú. ✨
-            </p>
+            <!-- Columna Izquierda: Arbol de Navidad -->
+             <div class="tree-card glass-card">
+                <div class="card-header">
+                    <h2>🎄 Tu Árbol Navideño</h2>
+                    <p class="hint">Selecciona un adorno abajo y toca el árbol para colocarlo</p>
+                </div>
 
-            <div class="card-footer">
-               <span id="card-signature" class="neon-signature" contenteditable="true" spellcheck="false">
-                    Con mucho cariño 💛
-               </span>
-               <span class="edit-hint">Haz clic en el texto para editarlo</span>
-            </div>
+                <!-- Contenedor del Arbol -->
+                 <div class="tree-stage" id="tree-stage">
+                    <!-- Estrellas -->
+                     <button id="tree-star" class="tree-star lit" title="Toca para encender/apagar la estrella">⭐</button>
 
-            <!-- Barra de controles interactivos -->
-             <div class="controls-bar">
-                <button id="bloom-burst-btn" class="neon-btn primary">
-                    🌸 Hacer Florecer
-                </button>
-                <button id="petal-rain-btn" class="neon-btn active">
-                    ✨ Lluvia de Pétalos
-                </button>
-                <button id="glow-intensity-btn" class="neon-btn">
-                    💡 Brillo: Alto
-                </button>
-                <button id="clear-garden-btn" class="neon-btn danger" title="Limpiar jardin">
-                    🗑️
-                </button>
+                     <!-- Nieves del Arbol -->
+                      <div class="tree-layer layer-1"></div>
+                      <div class="tree-layer layer-2"></div>
+                      <div class="tree-layer layer-3"></div>
+                      <div class="tree-trunk"></div>
+
+                      <!-- Luces del arbol (generadas por JS) -->
+                       <div id="fairy-light"></div>
+                       <!-- Adorno colocados (generados por JS) -->
+                        <div id="ornaments-layer"></div>
+                 </div>
+
+                 <!-- Barra de Herramientas del Arbol -->
+                  <div class="ornament-picker">
+                    <button class="ornament-btn active" data-ornament="🔴" title="Esfera Roja">🔴</button>
+                    <button class="ornament-btn" data-ornament="🟡" title="Esfera Dorada">🟡</button>
+                    <button class="ornament-btn" data-ornament="🔵" title="Esfera Azul">🔵</button>
+                    <button class="ornament-btn" data-ornament="🍬" title="Caramelo">🍬</button>
+                    <button class="ornament-btn" data-ornament="🔔" title="Campana">🔔</button>
+                    <button class="ornament-btn" data-ornament="❄️" title="Copo">❄️</button>
+                  </div>
+
+                  <div class="tree-actions">
+                    <button id="toggle-lights" class="btn-secondary">💡 Luces: ON</button>
+                    <button id="auto-decorate" class="btn-primary">✨ Decorar Auto</button>
+                    <button id="clear-tree" class="btn-danger">🗑️ Limpiar</button>
+                  </div>
              </div>
+
+             <!-- Columna Derecha: Lista de Deseos y Reproductor Musical -->
+              <div>
+
+                <!-- Caja Musical Web Audio API -->
+                 <div class="music-card glass-card">
+                    <div class="card-header">
+                        <h2>🎶 Caja Musical Navideña<</h2>
+                    </div>
+                    <div class="music-controls">
+                        <select id="song-select" class="input-field">
+                            <option value="jingle">🔔 Navidad, Navidad (Jingle Bells)</option>
+                            <option value="silent">🌙 Noche de Paz (Silent Night)</option>
+                            <option value="wish">🎁 Te Deseamos Feliz Navidad</option>
+                        </select>
+                        <div>
+                            <button id="play-medoly" class="btn-primary">▶ Reproducir</button>
+                            <button id="stop-melody" class="btn-secondary">⏹ Detener</button>
+                        </div>
+                        <label class="volume-control">
+                            <span>Volumen:</span>
+                            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.35">
+                        </label>
+                    </div>
+                 </div>
+
+                 <!-- Lista de Deseo -->
+                  <div class="wishlist-card glass-card">
+                    <div class="card-header">
+                        <h2>📜 Lista de Deseos</h2>
+                        <span id="wish-counter" class="counter-pill">0/0</span>
+                    </div>
+
+                    <div class="progress-bar-bg">
+                        <div id="wish-progress" class="progress-bar-fill"></div>
+                    </div>
+
+                    <form id="wish-form" class="wish-form">
+                        <input 
+                        type="text"
+                        id="wish-input"
+                        class="input-field"
+                        placeholder="Escribe un deseo o regalo..."
+                        maxlength="60"
+                        required
+                        >
+                        <button type="submit" class="btn-primary">+</button>
+                    </form>
+
+                    <ul id="wish-list" class="wish-list">
+                        <!-- Elemento generado por JS -->
+                    </ul>
+                  </div>
+
+              </div>
+          </section>
       </main>
 
-      <div class="interaction-tip">
-        Toca cualquier lugar del cielo para plantar una flor amarilla ✨
-      </div>
+      <footer class="footer">
+        <p>Hecho con espíritu navideño ❄️ • Guarda tus deseos automáticamente en tu navegador</p>
+      </footer>
 
       <script src="script.js"></script>
 </body>

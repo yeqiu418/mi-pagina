@@ -1,415 +1,387 @@
-const canvas = document.getElementById('garden-canvas');
-const ctx = canvas.getContext('2d');
+document.addEventListener('DOMContentLoaded', () => {
+  /* =====================================================
+     1. NIEVE ANIMADA EN CANVAS (ADAPTATIVA A PANTALLA)
+     ===================================================== */
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  const snowToggleBtn = document.getElementById('snow-toggle');
+  const snowLevelLabel = document.getElementById('snow-level');
 
-let width = (canvas.width = window.innerWidth);
-let height = (canvas.height = window.innerHeight);
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
 
-// Estado global
-const flowers = [];
-const fallingPetals = [];
-const fireflies = [];
-const sparkles = [];
+  const snowLevels = [
+    { name: 'Media', count: window.innerWidth < 600 ? 55 : 110 },
+    { name: 'Intensa', count: window.innerWidth < 600 ? 110 : 220 },
+    { name: 'Suave', count: window.innerWidth < 600 ? 25 : 45 }
+  ];
+  let currentSnowIndex = 0;
+  let snowflakes = [];
 
-let petalRainEnabled = true;
-const glowModes = [
-    { label: 'Alto', multiplier: 1.0 },
-    { label: 'Intenso', multiplier: 1.55 },
-    { label: 'Suave', multiplier: 0.55 }
-];
-let currentGlowIndex = 0;
+  function createSnowflakes(count) {
+    snowflakes = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 3.2 + 1.2,
+      speedY: Math.random() * 1.3 + 0.5,
+      speedX: Math.random() * 0.8 - 0.4,
+      opacity: Math.random() * 0.65 + 0.3
+    }));
+  }
 
-// Ajustar tamaño del canvas al redimensionar la ventana
-window.addEventListener('resize', () => {
+  function animateSnow() {
+    ctx.clearRect(0, 0, width, height);
+    for (const f of snowflakes) {
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.fill();
+
+      f.y += f.speedY;
+      f.x += f.speedX;
+
+      if (f.y > height) {
+        f.y = -5;
+        f.x = Math.random() * width;
+      }
+      if (f.x > width) f.x = 0;
+      if (f.x < 0) f.x = width;
+    }
+    requestAnimationFrame(animateSnow);
+  }
+
+  window.addEventListener('resize', () => {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-});
+  });
 
-// Persistencia automática de la dedicatoria en localStorage
-const editableFields = ['card-title', 'card-message', 'card-signature'];
-editableFields.forEach((id) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    const saved = localStorage.getItem(`neon_flowers_${id}`);
-    if (saved) el.innerText = saved;
+  snowToggleBtn.addEventListener('click', () => {
+    currentSnowIndex = (currentSnowIndex + 1) % snowLevels.length;
+    const level = snowLevels[currentSnowIndex];
+    snowLevelLabel.textContent = level.name;
+    createSnowflakes(level.count);
+  });
 
-    el.addEventListener('input', () => {
-        localStorage.setItem(`neon_flowers_${id}`, el.innerText);
+  createSnowflakes(snowLevels[0].count);
+  animateSnow();
+
+  /* =====================================================
+     2. CUENTA REGRESIVA EN TIEMPO REAL PARA NAVIDAD
+     ===================================================== */
+  const daysEl = document.getElementById('days');
+  const hoursEl = document.getElementById('hours');
+  const minutesEl = document.getElementById('minutes');
+  const secondsEl = document.getElementById('seconds');
+
+  function updateCountdown() {
+    const now = new Date();
+    let targetYear = now.getFullYear();
+    let christmas = new Date(targetYear, 11, 25, 0, 0, 0); // 25 de Diciembre
+
+    if (now > christmas && now.getDate() !== 25) {
+      christmas = new Date(targetYear + 1, 11, 25, 0, 0, 0);
+    }
+
+    const diff = christmas - now;
+
+    if (diff <= 0) {
+      daysEl.textContent = '00';
+      hoursEl.textContent = '00';
+      minutesEl.textContent = '00';
+      secondsEl.textContent = '00';
+      return;
+    }
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / 1000 / 60) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    daysEl.textContent = String(d).padStart(2, '0');
+    hoursEl.textContent = String(h).padStart(2, '0');
+    minutesEl.textContent = String(m).padStart(2, '0');
+    secondsEl.textContent = String(s).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* =====================================================
+     3. ÁRBOL DE NAVIDAD INTERACTIVO (TÁCTIL Y CLIC)
+     ===================================================== */
+  const treeStage = document.getElementById('tree-stage');
+  const ornamentsLayer = document.getElementById('ornaments-layer');
+  const fairyLights = document.getElementById('fairy-lights');
+  const treeStar = document.getElementById('tree-star');
+  const toggleLightsBtn = document.getElementById('toggle-lights');
+  const autoDecorateBtn = document.getElementById('auto-decorate');
+  const clearTreeBtn = document.getElementById('clear-tree');
+  const ornamentBtns = document.querySelectorAll('.ornament-btn');
+
+  let selectedOrnament = '🔴';
+  let lightsOn = true;
+
+  // Generar guirnalda de luces en porcentajes (se adapta a móvil y PC)
+  const lightPositions = [
+    { top: '24%', left: '46%', color: '#facc15' },
+    { top: '28%', left: '55%', color: '#ef4444' },
+    { top: '38%', left: '40%', color: '#38bdf8' },
+    { top: '42%', left: '50%', color: '#facc15' },
+    { top: '45%', left: '61%', color: '#4ade80' },
+    { top: '56%', left: '34%', color: '#ef4444' },
+    { top: '59%', left: '47%', color: '#facc15' },
+    { top: '61%', left: '58%', color: '#38bdf8' },
+    { top: '64%', left: '68%', color: '#ef4444' },
+    { top: '74%', left: '28%', color: '#facc15' },
+    { top: '76%', left: '41%', color: '#4ade80' },
+    { top: '78%', left: '54%', color: '#ef4444' },
+    { top: '76%', left: '66%', color: '#facc15' },
+    { top: '74%', left: '74%', color: '#38bdf8' }
+  ];
+
+  lightPositions.forEach((pos, idx) => {
+    const bulb = document.createElement('div');
+    bulb.className = 'fairy-bulb';
+    bulb.style.top = pos.top;
+    bulb.style.left = pos.left;
+    bulb.style.backgroundColor = pos.color;
+    bulb.style.boxShadow = `0 0 10px ${pos.color}`;
+    bulb.style.animationDelay = `${idx * 0.15}s`;
+    fairyLights.appendChild(bulb);
+  });
+
+  // Selección de adorno
+  ornamentBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ornamentBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedOrnament = btn.dataset.ornament;
     });
-});
+  });
 
-// Controles de la interfaz
-const card = document.getElementById('dedication-card');
-const hideCardBtn = document.getElementById('hide-card-btn');
-const showCardBtn = document.getElementById('show-card-btn');
-const bloomBurstBtn = document.getElementById('bloom-burst-btn');
-const petalRainBtn = document.getElementById('petal-rain-btn');
-const glowIntensityBtn = document.getElementById('glow-intensity-btn');
-const clearGardenBtn = document.getElementById('clear-garden-btn');
+  // Colocar adorno usando coordenadas porcentuales
+  function addOrnamentAt(percentX, percentY, symbol = selectedOrnament) {
+    const item = document.createElement('span');
+    item.className = 'placed-ornament';
+    item.textContent = symbol;
+    item.style.left = `${percentX}%`;
+    item.style.top = `${percentY}%`;
+    item.title = 'Toca para quitar';
 
-hideCardBtn.addEventListener('click', () => {
-    card.classList.add('hidden');
-    showCardBtn.classList.remove('hidden');
-});
-
-showCardBtn.addEventListener('click', () => {
-    card.classList.remove('hidden');
-    showCardBtn.classList.add('hidden');
-});
-
-bloomBurstBtn.addEventListener('click', () => {
-    for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-            const rx = width * (0.1 + Math.random() * 0.8);
-            const ry = height * (0.28 + Math.random() * 0.55);
-            plantFlower(rx, ry);
-        }, i * 110);
-    }
-});
-
-petalRainBtn.addEventListener('click', () => {
-    petalRainEnabled = !petalRainEnabled;
-    petalRainBtn.classList.toggle('active', petalRainEnabled);
-});
-
-glowIntensityBtn.addEventListener('click', () => {
-    currentGlowIndex = (currentGlowIndex + 1) % glowModes.length;
-    glowIntensityBtn.innerText = `💡 Brillo: ${glowModes[currentGlowIndex].label}`;
-});
-
-clearGardenBtn.addEventListener('click', () => {
-    flowers.length = 0;
-    sparkles.length = 0;
-});
-
-// Plantar flor al hacer clic o tocar el lienzo
-canvas.addEventListener('pointerdown', (e) => {
-    plantFlower(e.clientX, e.clientY);
-});
-
-// Clases Visuales
-class NeonFlower {
-    constructor(targetX, targetY) {
-        this.targetX = targetX;
-        this.targetY = targetY;
-        this.startX = targetX + (Math.random() - 0.5) * 90;
-        this.startY = height + 10;
-
-        // Curvas del tallo
-        this.cpX = (this.startX + this.targetX) / 2 + (Math.random() - 0.5) * 70;
-        this.cpY = (this.startY + this.targetY) / 2;
-
-        this.stemProgress = 0;
-        this.bloomProgress = 0;
-        this.stemSpeed = 0.025 + Math.random() * 0.015;
-        this.bloomSpeed = 0.03 + Math.random() * 0.015;
-
-        // Variedades de flores amarillas
-        const types = ['sunflower', 'daisy', 'wildflower'];
-        this.type = types[Math.floor(Math.random() * types.length)];
-        this.petalCount = this.type === 'sunflower' ? 18 : this.type === 'daisy' ? 12 : 8;
-        this.maxRadius = this.type === 'sunflower' ? 34 + Math.random() * 14 : 24 + Math.random() * 12;
-
-        this.swayPhase = Math.random() * Math.PI * 2;
-        this.swaySpeed = 0.018 + Math.random() * 0.01;
-        this.rotation = Math.random() * Math.PI * 2;
-
-        // Hojas en el tallo
-        this.leaves = [
-            { t: 0.38 + Math.random() * 0.12, side: 1 },
-            { t: 0.62 + Math.random() * 0.12, side: -1 }
-        ];
-    }
-
-    getPointOnStem(t, swayOffset) {
-        const invT = 1 - t;
-        const x =
-            invT * invT * this.startX +
-            2 * invT * t * this.cpX +
-            t * t * (this.targetX + swayOffset * t);
-        const y =
-            invT * invT * this.startY +
-            2 * invT * t * this.cpY +
-            t * t * this.targetY;
-        return { x, y };
-    }
-
-    update() {
-        if (this.stemProgress < 1) {
-            this.stemProgress = Math.min(1, this.stemProgress + this.stemSpeed);
-        } else if (this.bloomProgress < 1) {
-            this.bloomProgress = Math.min(1, this.bloomProgress + this.bloomSpeed);
-        }
-        this.swayPhase += this.swaySpeed;
-    }
-
-    draw(glowMult) {
-        const sway = Math.sin(this.swayPhase) * 10 * this.bloomProgress;
-
-        // 1. Dibujar tallo verde neón
-        ctx.save();
-        ctx.strokeStyle = '#00ff88';
-        ctx.lineWidth = 2.6;
-        ctx.shadowColor = '#00ff88';
-        ctx.shadowBlur = 14 * glowMult;
-
-        ctx.beginPath();
-        const steps = 25;
-        const maxStep = Math.floor(steps * this.stemProgress);
-        for (let i = 0; i <= maxStep; i++) {
-            const t = i / steps;
-            const pt = this.getPointOnStem(t, sway);
-            if (i === 0) ctx.moveTo(pt.x, pt.y);
-            else ctx.lineTo(pt.x, pt.y);
-        }
-        ctx.stroke();
-
-        // 2. Dibujar hojas luminosas
-        this.leaves.forEach((leaf) => {
-            if (this.stemProgress > leaf.t) {
-                const leafGrowth = Math.min(1, (this.stemProgress - leaf.t) * 4);
-                const pos = this.getPointOnStem(leaf.t, sway);
-                ctx.save();
-                ctx.translate(pos.x, pos.y);
-                ctx.rotate(leaf.side * 0.65);
-                ctx.scale(leafGrowth, leafGrowth);
-
-                ctx.fillStyle = 'rgba(0, 255, 136, 0.25)';
-                ctx.strokeStyle = '#00ff88';
-                ctx.lineWidth = 1.6;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.quadraticCurveTo(14 * leaf.side, -10, 28 * leaf.side, 0);
-                ctx.quadraticCurveTo(14 * leaf.side, 10, 0, 0);
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-            }
-        });
-        ctx.restore();
-
-        // 3. Dibujar corona de pétalos amarillos neón
-        if (this.bloomProgress > 0) {
-            const head = this.getPointOnStem(1, sway);
-            const scale = easeOutBack(this.bloomProgress);
-
-            ctx.save();
-            ctx.translate(head.x, head.y);
-            ctx.rotate(this.rotation + Math.sin(this.swayPhase) * 0.08);
-            ctx.scale(scale, scale);
-
-            // Pétalos
-            for (let i = 0; i < this.petalCount; i++) {
-                const angle = (i * Math.PI * 2) / this.petalCount;
-                ctx.save();
-                ctx.rotate(angle);
-
-                ctx.shadowColor = '#ffaa00';
-                ctx.shadowBlur = 18 * glowMult;
-                ctx.strokeStyle = '#ffe600';
-                ctx.fillStyle =
-                    this.type === 'sunflower'
-                        ? 'rgba(255, 215, 0, 0.32)'
-                        : 'rgba(255, 245, 100, 0.28)';
-                ctx.lineWidth = 1.6;
-
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                const pLen = this.maxRadius;
-                const pWid = this.type === 'wildflower' ? pLen * 0.34 : pLen * 0.24;
-                ctx.quadraticCurveTo(pLen * 0.55, -pWid, pLen, 0);
-                ctx.quadraticCurveTo(pLen * 0.55, pWid, 0, 0);
-                ctx.fill();
-                ctx.stroke();
-                ctx.restore();
-            }
-
-            // Centro de la flor
-            const centerRadius = this.type === 'sunflower' ? this.maxRadius * 0.34 : this.maxRadius * 0.24;
-            ctx.beginPath();
-            ctx.arc(0, 0, centerRadius, 0, Math.PI * 2);
-            ctx.fillStyle = this.type === 'sunflower' ? '#ff7b00' : '#fff59d';
-            ctx.shadowColor = '#ffaa00';
-            ctx.shadowBlur = 20 * glowMult;
-            ctx.fill();
-            ctx.lineWidth = 1.8;
-            ctx.strokeStyle = '#fffbe0';
-            ctx.stroke();
-
-            ctx.restore();
-        }
-    }
-}
-
-class FallingPetal {
-    constructor() {
-        this.reset(true);
-    }
-
-    reset(initial = false) {
-        this.x = Math.random() * width;
-        this.y = initial ? Math.random() * height : -20;
-        this.size = 5 + Math.random() * 6;
-        this.speedY = 0.7 + Math.random() * 1.3;
-        this.speedX = (Math.random() - 0.5) * 0.8;
-        this.rotation = Math.random() * Math.PI * 2;
-        this.rotSpeed = (Math.random() - 0.5) * 0.04;
-        this.sway = Math.random() * Math.PI * 2;
-    }
-
-    update() {
-        this.y += this.speedY;
-        this.sway += 0.025;
-        this.x += this.speedX + Math.sin(this.sway) * 0.6;
-        this.rotation += this.rotSpeed;
-
-        if (this.y > height + 20) {
-            this.reset();
-        }
-    }
-
-    draw(glowMult) {
-        ctx.save();
-        ctx.translate(this.x, this.y);
-        ctx.rotate(this.rotation);
-        ctx.shadowColor = '#ffe600';
-        ctx.shadowBlur = 12 * glowMult;
-        ctx.fillStyle = 'rgba(255, 235, 59, 0.75)';
-        ctx.strokeStyle = '#fff9c4';
-        ctx.lineWidth = 1;
-
-        ctx.beginPath();
-        ctx.moveTo(0, -this.size);
-        ctx.quadraticCurveTo(this.size * 0.8, 0, 0, this.size);
-        ctx.quadraticCurveTo(-this.size * 0.8, 0, 0, -this.size);
-        ctx.fill();
-        ctx.stroke();
-        ctx.restore();
-    }
-}
-
-class Firefly {
-    constructor() {
-        this.x = Math.random() * width;
-        this.y = Math.random() * height;
-        this.radius = 1.2 + Math.random() * 2;
-        this.vx = (Math.random() - 0.5) * 0.5;
-        this.vy = (Math.random() - 0.5) * 0.5;
-        this.alphaPhase = Math.random() * Math.PI * 2;
-    }
-
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.alphaPhase += 0.03;
-
-        if (this.x < 0) this.x = width;
-        if (this.x > width) this.x = 0;
-        if (this.y < 0) this.y = height;
-        if (this.y > height) this.y = 0;
-    }
-
-    draw(glowMult) {
-        const alpha = 0.25 + (Math.sin(this.alphaPhase) + 1) * 0.35;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 245, 150, ${alpha})`;
-        ctx.shadowColor = '#ffe600';
-        ctx.shadowBlur = 12 * glowMult;
-        ctx.fill();
-        ctx.restore();
-    }
-}
-
-class Sparkle {
-    constructor(x, y) {
-        this.x = x;
-        this.y = y;
-        const angle = Math.random() * Math.PI * 2;
-        const speed = 1 + Math.random() * 3;
-        this.vx = Math.cos(angle) * speed;
-        this.vy = Math.sin(angle) * speed;
-        this.life = 1;
-        this.decay = 0.025 + Math.random() * 0.02;
-    }
-
-    update() {
-        this.x += this.vx;
-        this.y += this.vy;
-        this.life -= this.decay;
-    }
-
-    draw(glowMult) {
-        if (this.life <= 0) return;
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, 2.2 * this.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 250, 180, ${this.life})`;
-        ctx.shadowColor = '#ffe600';
-        ctx.shadowBlur = 14 * glowMult;
-        ctx.fill();
-        ctx.restore();
-    }
-}
-
-function easeOutBack(x) {
-    const c1 = 1.70158;
-    const c3 = c1 + 1;
-    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-}
-
-function plantFlower(x, y) {
-    const clampedY = Math.min(y, height - 65);
-    flowers.push(new NeonFlower(x, clampedY));
-
-    for (let i = 0; i < 14; i++) {
-        sparkles.push(new Sparkle(x, clampedY));
-    }
-}
-
-// Inicialización de ambiente
-for (let i = 0; i < 45; i++) fireflies.push(new Firefly());
-for (let i = 0; i < 28; i++) fallingPetals.push(new FallingPetal());
-
-// Jardín inicial
-const initialPositions = [0.15, 0.28, 0.72, 0.85];
-initialPositions.forEach((ratioX, idx) => {
-    setTimeout(() => {
-        plantFlower(width * ratioX, height * (0.45 + (idx % 2) * 0.14));
-    }, idx * 250);
-});
-
-// Bucle principal de animación
-function animate() {
-    ctx.clearRect(0, 0, width, height);
-    const glowMult = glowModes[currentGlowIndex].multiplier;
-
-    fireflies.forEach((f) => {
-        f.update();
-        f.draw(glowMult);
+    item.addEventListener('click', (e) => {
+      e.stopPropagation();
+      item.remove();
     });
 
-    flowers.forEach((flower) => {
-        flower.update();
-        flower.draw(glowMult);
+    ornamentsLayer.appendChild(item);
+  }
+
+  treeStage.addEventListener('click', (e) => {
+    if (!e.target.dataset.zone) return;
+    const rect = treeStage.getBoundingClientRect();
+    const percentX = ((e.clientX - rect.left) / rect.width) * 100;
+    const percentY = ((e.clientY - rect.top) / rect.height) * 100;
+    addOrnamentAt(percentX, percentY);
+  });
+
+  treeStar.addEventListener('click', (e) => {
+    e.stopPropagation();
+    treeStar.classList.toggle('lit');
+  });
+
+  toggleLightsBtn.addEventListener('click', () => {
+    lightsOn = !lightsOn;
+    treeStage.classList.toggle('lights-off', !lightsOn);
+    toggleLightsBtn.textContent = lightsOn ? '💡 Luces: ON' : '💡 Luces: OFF';
+  });
+
+  autoDecorateBtn.addEventListener('click', () => {
+    ornamentsLayer.innerHTML = '';
+    const symbols = ['🔴', '🟡', '🔵', '🍬', '🔔', '❄️'];
+    const presets = [
+      [50, 26], [43, 36], [57, 37], [38, 49], [50, 50],
+      [62, 49], [32, 65], [44, 66], [56, 66], [68, 65],
+      [26, 79], [39, 80], [51, 80], [63, 80], [74, 79]
+    ];
+    presets.forEach(([x, y], i) => {
+      addOrnamentAt(x, y, symbols[i % symbols.length]);
     });
+  });
 
-    if (petalRainEnabled) {
-        fallingPetals.forEach((petal) => {
-            petal.update();
-            petal.draw(glowMult);
-        });
+  clearTreeBtn.addEventListener('click', () => {
+    ornamentsLayer.innerHTML = '';
+  });
+
+  /* =====================================================
+     4. CAJA MUSICAL NAVIDEÑA (WEB AUDIO API SIN ARCHIVOS)
+     ===================================================== */
+  let audioCtx = null;
+  let isPlaying = false;
+  let noteTimer = null;
+
+  const songSelect = document.getElementById('song-select');
+  const playMelodyBtn = document.getElementById('play-melody');
+  const stopMelodyBtn = document.getElementById('stop-melody');
+  const musicToggleBtn = document.getElementById('music-toggle');
+  const musicStatusLabel = document.getElementById('music-status');
+  const volumeSlider = document.getElementById('volume-slider');
+
+  const NOTES = {
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23,
+    G4: 392.00, A4: 440.00, B4: 493.88, C5: 523.25,
+    D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+  };
+
+  const MELODIES = {
+    jingle: [
+      ['E4', 0.3], ['E4', 0.3], ['E4', 0.6],
+      ['E4', 0.3], ['E4', 0.3], ['E4', 0.6],
+      ['E4', 0.3], ['G4', 0.3], ['C4', 0.45], ['D4', 0.15], ['E4', 0.9],
+      ['F4', 0.3], ['F4', 0.3], ['F4', 0.45], ['F4', 0.15],
+      ['F4', 0.3], ['E4', 0.3], ['E4', 0.3], ['E4', 0.3],
+      ['E4', 0.3], ['D4', 0.3], ['D4', 0.3], ['E4', 0.3], ['D4', 0.6], ['G4', 0.6]
+    ],
+    silent: [
+      ['G4', 0.6], ['A4', 0.25], ['G4', 0.4], ['E4', 0.9],
+      ['G4', 0.6], ['A4', 0.25], ['G4', 0.4], ['E4', 0.9],
+      ['D5', 0.6], ['D5', 0.3], ['B4', 0.9],
+      ['C5', 0.6], ['C5', 0.3], ['G4', 0.9]
+    ],
+    wish: [
+      ['D4', 0.35], ['G4', 0.35], ['G4', 0.2], ['A4', 0.2], ['G4', 0.2], ['F4', 0.2],
+      ['E4', 0.35], ['E4', 0.35], ['E4', 0.35],
+      ['A4', 0.35], ['A4', 0.2], ['B4', 0.2], ['A4', 0.2], ['G4', 0.2],
+      ['F4', 0.35], ['D4', 0.35], ['D4', 0.35],
+      ['B4', 0.35], ['B4', 0.2], ['C5', 0.2], ['B4', 0.2], ['A4', 0.2],
+      ['G4', 0.35], ['E4', 0.35], ['D4', 0.2], ['D4', 0.2],
+      ['E4', 0.35], ['A4', 0.35], ['F4', 0.35], ['G4', 0.8]
+    ]
+  };
+
+  function playBellTone(freq, duration) {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
     }
 
-    for (let i = sparkles.length - 1; i >= 0; i--) {
-        sparkles[i].update();
-        sparkles[i].draw(glowMult);
-        if (sparkles[i].life <= 0) {
-            sparkles.splice(i, 1);
-        }
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, now);
+
+    const vol = parseFloat(volumeSlider.value) * 0.4;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(Math.max(vol, 0.001), now + 0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 1.4);
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(now);
+    osc.stop(now + duration * 1.45);
+  }
+
+  function startMelody() {
+    stopMelody();
+    isPlaying = true;
+    musicStatusLabel.textContent = 'Música: On';
+
+    const sequence = MELODIES[songSelect.value];
+    let index = 0;
+
+    function nextNote() {
+      if (!isPlaying) return;
+      const [noteName, dur] = sequence[index];
+      playBellTone(NOTES[noteName], dur);
+
+      index = (index + 1) % sequence.length;
+      noteTimer = setTimeout(nextNote, dur * 1000);
     }
 
-    requestAnimationFrame(animate);
-}
+    nextNote();
+  }
 
-animate();
+  function stopMelody() {
+    isPlaying = false;
+    clearTimeout(noteTimer);
+    musicStatusLabel.textContent = 'Música: Off';
+  }
+
+  playMelodyBtn.addEventListener('click', startMelody);
+  stopMelodyBtn.addEventListener('click', stopMelody);
+  musicToggleBtn.addEventListener('click', () => {
+    isPlaying ? stopMelody() : startMelody();
+  });
+
+  /* =====================================================
+     5. LISTA DE DESEOS CON LOCALSTORAGE
+     ===================================================== */
+  const wishForm = document.getElementById('wish-form');
+  const wishInput = document.getElementById('wish-input');
+  const wishListEl = document.getElementById('wish-list');
+  const wishCounterEl = document.getElementById('wish-counter');
+  const wishProgressEl = document.getElementById('wish-progress');
+
+  const STORAGE_KEY = 'navidad_deseos_v1';
+  let wishes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+    { id: 1, text: 'Compartir una cena especial en familia', done: false },
+    { id: 2, text: 'Aprender algo nuevo este próximo año', done: false }
+  ];
+
+  function saveAndRenderWishes() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+    wishListEl.innerHTML = '';
+
+    const completed = wishes.filter((w) => w.done).length;
+    wishCounterEl.textContent = `${completed}/${wishes.length}`;
+    const percent = wishes.length ? (completed / wishes.length) * 100 : 0;
+    wishProgressEl.style.width = `${percent}%`;
+
+    wishes.forEach((wish) => {
+      const li = document.createElement('li');
+      li.className = `wish-item ${wish.done ? 'done' : ''}`;
+
+      li.innerHTML = `
+        <label class="wish-left">
+          <input type="checkbox" ${wish.done ? 'checked' : ''} />
+          <span>${escapeHTML(wish.text)}</span>
+        </label>
+        <button class="wish-delete" title="Eliminar">✕</button>
+      `;
+
+      li.querySelector('input').addEventListener('change', () => {
+        wish.done = !wish.done;
+        saveAndRenderWishes();
+      });
+
+      li.querySelector('.wish-delete').addEventListener('click', () => {
+        wishes = wishes.filter((w) => w.id !== wish.id);
+        saveAndRenderWishes();
+      });
+
+      wishListEl.appendChild(li);
+    });
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[m]));
+  }
+
+  wishForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = wishInput.value.trim();
+    if (!text) return;
+
+    wishes.unshift({ id: Date.now(), text, done: false });
+    wishInput.value = '';
+    saveAndRenderWishes();
+  });
+
+  saveAndRenderWishes();
+});
