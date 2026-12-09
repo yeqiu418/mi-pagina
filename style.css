@@ -1,369 +1,369 @@
 :root {
-    --bg-dark: #071913;
-    --bg-gradient: radial-gradient(circle at top, #123c2d 0%, #071913 70%, #040d0a 100%);
-    --glass-bg: rgba(16, 46, 36, 0.68);
-    --glass-border: rgba(255, 215, 100, 0.22);
-    --gold: #facc15;
-    --gold-soft: #fde68a;
-    --red: #e11d48;
-    --red-hover: #be123c;
-    --green-tree: #15803d;
-    --gree-tree-dark: #14532d;
-    --text-main: #f8fafc;
-    --text-muted: #cbd5e1;
-    --radius: 18px;
+  --bg-dark: #071913;
+  --bg-gradient: radial-gradient(circle at top, #123c2d 0%, #071913 70%, #040d0a 100%);
+  --glass-bg: rgba(16, 46, 36, 0.68);
+  --glass-border: rgba(255, 215, 100, 0.22);
+  --gold: #facc15;
+  --gold-soft: #fde68a;
+  --red: #e11d48;
+  --red-hover: #be123c;
+  --green-tree: #15803d;
+  --green-tree-dark: #14532d;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --radius: 18px;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background: var(--bg-gradient);
-    color: var(--text-main);
-    min-height: 10vh;
-    overflow-x: hidden;
-    position: relative;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
 }
 
 /* Lienzo de nieve */
 #snow-canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Navbar */
 .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0.9rem 5%;
-    background: rgba(7, 25, 19, 0.85);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--glass-border);
-    gap: 0.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 5%;
+  background: rgba(7, 25, 19, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  gap: 0.5rem;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .logo-icon {
-    font-size: 1.5rem;
+  font-size: 1.5rem;
 }
 
 .logo-text {
-    font-family: 'Mountains of Christmas', cursive;
-    font-size: 1.65rem;
-    color: var(--gold);
-    letter-spacing: 0.5px;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: 1.65rem;
+  color: var(--gold);
+  letter-spacing: 0.5px;
 }
 
 .nav-controls {
-    display: flex;
-    gap: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
 }
 
 /* Contenedor principal */
 .container {
-    position: relative;
-    z-index: 5;
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 1.5rem 1rem 3rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  position: relative;
+  z-index: 5;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 /* Tarjetas Glassmorphism */
 .glass-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
 }
 
 /* Hero y Cuenta Regresiva */
 .hero {
-    text-align: center;
-    padding: 2rem 1.25rem;
+  text-align: center;
+  padding: 2rem 1.25rem;
 }
 
 .badge {
-    display: inline-block;
-    background: rgba(250, 204, 21, 0.15);
-    color: var(--gold-soft);
-    border: 1px solid rgba(250, 204, 21, 0.35);
-    padding: 0.3rem 0.9rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
+  display: inline-block;
+  background: rgba(250, 204, 21, 0.15);
+  color: var(--gold-soft);
+  border: 1px solid rgba(250, 204, 21, 0.35);
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
 }
 
 .main-title {
-    font-family: 'Mountains of Christmas', cursive;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    color: var(--gold);
-    text-shadow: 0 4px 20px rgba(250, 204, 21, 0.35);
-    line-height: 1.1;
-    margin-bottom: 0.6rem;
+  font-family: 'Mountains of Christmas', cursive;
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  color: var(--gold);
+  text-shadow: 0 4px 20px rgba(250, 204, 21, 0.35);
+  line-height: 1.1;
+  margin-bottom: 0.6rem;
 }
 
 .subtitle {
-    color: var(--text-muted);
-    max-width: 560px;
-    margin: 0 auto 1.5rem;
-    font-size: 0.98rem;
-    line-height: 1.5;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin: 0 auto 1.5rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
 }
 
 .countdown {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(68px, 105px));
-    justify-content: center;
-    gap: 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(68px, 105px));
+  justify-content: center;
+  gap: 0.75rem;
 }
 
 .time-box {
-    background: rgba(4, 15, 11, 0.65);
-    border: 1px solid rgba(250, 204, 21, 0.25);
-    border-radius: 14px;
-    padding: 0.85rem 0.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  background: rgba(4, 15, 11, 0.65);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+  border-radius: 14px;
+  padding: 0.85rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .time-box span {
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
-    font-weight: 700;
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
 }
 
 .time-box small {
-    color: var(--text-muted);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-top: 0.2rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-top: 0.2rem;
 }
 
 /* Grid Principal */
 .workspace-grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 15rem;
-    align-items: start;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.5rem;
+  align-items: start;
 }
 
 .side-panels {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
 }
 
 .card-header h2 {
-    font-size: 1.25rem;
-    color: var(--gold-soft);
+  font-size: 1.25rem;
+  color: var(--gold-soft);
 }
 
 .hint {
-    width: 100%;
-    font-size: 0.85rem;
-    color: var(--text-muted);
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
-/* Escenario del Arbol */
+/* Escenario del Árbol */
 .tree-stage {
-    position: relative;
-    width: 100%;
-    max-width: 340px;
-    height: 360px;
-    margin: 0.5rem auto 1.2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    user-select: none;
-    cursor: crosshair;
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  height: 360px;
+  margin: 0.5rem auto 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  user-select: none;
+  cursor: crosshair;
 }
 
 .tree-star {
-    position: absolute;
-    top: 4px;
-    z-index: 10;
-    background: none;
-    border: none;
-    font-size: 2.6rem;
-    cursor: pointer;
-    transition: transform 0.25s ease, filter 0.3s ease;
-    filter: grayscale(80%) brightness(0.6);
+  position: absolute;
+  top: 4px;
+  z-index: 10;
+  background: none;
+  border: none;
+  font-size: 2.6rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.3s ease;
+  filter: grayscale(80%) brightness(0.6);
 }
 
 .tree-star.lit {
-    filter: drop-shadow(0 0 16px #facc15) brightness(1.15);
-    animation: pulseStar 2s infinite alternate;
+  filter: drop-shadow(0 0 16px #facc15) brightness(1.15);
+  animation: pulseStar 2s infinite alternate;
 }
 
 .tree-star:hover {
-    transform: scale(1.15) rotate(8deg);
+  transform: scale(1.15) rotate(8deg);
 }
 
 @keyframes pulseStar {
-    from { transform: scale(1); }
-    to { transform: scale(1.12); }
+  from { transform: scale(1); }
+  to { transform: scale(1.12); }
 }
 
-/* Capas tringualares del pino */
+/* Capas triangulares del pino */
 .tree-layer {
-    width: 0;
-    height: 0;
-    border-style: solid;
-    position: relative;
-    filter: drop-shadow(0, 6px 8px rgba(0,0,0,0.45));
+  width: 0;
+  height: 0;
+  border-style: solid;
+  position: relative;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,0.45));
 }
 
 .layer-1 {
-    border-width: 0 75px 95px 75px;
-    border-color: transparent transparent #16a34a transparent;
-    margin-bottom: -32px;
-    z-index: 4;
+  border-width: 0 75px 95px 75px;
+  border-color: transparent transparent #16a34a transparent;
+  margin-bottom: -32px;
+  z-index: 4;
 }
 
 .layer-2 {
-    border-width: 0 105px 120px 105px;
-    border-color: transparent transparent #15803d transparent;
-    margin-bottom: -38px;
-    z-index: 3;
+  border-width: 0 105px 120px 105px;
+  border-color: transparent transparent #15803d transparent;
+  margin-bottom: -38px;
+  z-index: 3;
 }
 
 .layer-3 {
-    border-width: 0 135px 140px 135px;
-    border-color: transparent transparent #166534 transparent;
-    z-index: 2;
+  border-width: 0 135px 140px 135px;
+  border-color: transparent transparent #166534 transparent;
+  z-index: 2;
 }
 
 .tree-trunk {
-    width: 44px;
-    height: 46px;
-    background: linear-gradient(90deg, #5c3316, #78350f, #451a03);
-    border-radius: 0 0 8px 8px;
-    z-index: 1;
+  width: 44px;
+  height: 46px;
+  background: linear-gradient(90deg, #5c3317, #78350f, #451a03);
+  border-radius: 0 0 8px 8px;
+  z-index: 1;
 }
 
 /* Luces y adornos */
 #fairy-lights, #ornaments-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 8;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 8;
 }
 
 .fairy-bulb {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    transition: opacity 0.3s ease;
-    animation: blink 1.4s infinite alternate;
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+  animation: blink 1.4s infinite alternate;
 }
 
 .lights-off .fairy-bulb {
-    opacity: 0.15;
-    animation: none;
-    box-shadow: none !important;
+  opacity: 0.15;
+  animation: none;
+  box-shadow: none !important;
 }
 
 @keyframes blink {
-    0% { opacity: 0.45; transform: scale(0.9); }
-    100% { opacity: 1; transform: scale(1.2); }
+  0% { opacity: 0.45; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.2); }
 }
 
 .placed-ornament {
-    position: absolute;
-    font-size: 1.45rem;
-    transform: translate(-50%, -50%);
-    pointer-events: auto;
-    cursor: pointer;
-    animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+  position: absolute;
+  font-size: 1.45rem;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  animation: popIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
 }
 
 .placed-ornament:hover {
-    transform: translate(-50%, -50%) scale(1.2);
+  transform: translate(-50%, -50%) scale(1.2);
 }
 
 @keyframes popIn {
-    from { transform: translate(-50%, -50%) scale(0); }
-    to { transform: translate(-50%, -50%) scale(1); }
+  from { transform: translate(-50%, -50%) scale(0); }
+  to { transform: translate(-50%, -50%) scale(1); }
 }
 
 /* Selector de adornos y botones */
-.ornamemt-picker {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-bottom: 1rem;
+.ornament-picker {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
 }
 
 .ornament-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background: rgba(0, 0, 0, 0.3);
-    font-size: 1.3rem;
-    cursor: pointer;
-    transition: all 0.2s ease;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.3);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .ornament-btn.active {
-    border-color: var(--gold);
-    background: rgba(250, 204, 21, 0.2);
-    transform: translateY(-2px);
+  border-color: var(--gold);
+  background: rgba(250, 204, 21, 0.2);
+  transform: translateY(-2px);
 }
 
 .tree-actions {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
 }
 
-/* Botones e input generales */
+/* Botones e inputs generales */
 button {
-    font-family: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: all 0.2s ease;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
 }
 
 .btn-chip {
